@@ -1,0 +1,33 @@
+# Slice metrics on the held-out evaluation split (test_size=0.2, random_state=42, 6513 rows)
+# pos = actual >50K rows, pred_pos = predicted >50K rows.
+# Metrics use zero_division=1: with pred_pos=0 precision is reported as 1.0;
+# with pos=0 recall is reported as 1.0. Treat small slices as unreliable.
+
+## feature: education
+feature=education | value=10th | n=204 | pos=15 | pred_pos=2 | precision=1.0000 | recall=0.1333 | f1=0.2353
+feature=education | value=11th | n=244 | pos=11 | pred_pos=4 | precision=1.0000 | recall=0.3636 | f1=0.5333
+feature=education | value=12th | n=79 | pos=4 | pred_pos=1 | precision=1.0000 | recall=0.2500 | f1=0.4000
+feature=education | value=1st-4th | n=28 | pos=2 | pred_pos=1 | precision=1.0000 | recall=0.5000 | f1=0.6667
+feature=education | value=5th-6th | n=51 | pos=0 | pred_pos=0 | precision=1.0000 | recall=1.0000 | f1=1.0000
+feature=education | value=7th-8th | n=120 | pos=5 | pred_pos=0 | precision=1.0000 | recall=0.0000 | f1=0.0000
+feature=education | value=9th | n=106 | pos=7 | pred_pos=1 | precision=1.0000 | recall=0.1429 | f1=0.2500
+feature=education | value=Assoc-acdm | n=191 | pos=55 | pred_pos=22 | precision=1.0000 | recall=0.4000 | f1=0.5714
+feature=education | value=Assoc-voc | n=274 | pos=85 | pred_pos=37 | precision=0.8378 | recall=0.3647 | f1=0.5082
+feature=education | value=Bachelors | n=1096 | pos=437 | pred_pos=506 | precision=0.7470 | recall=0.8650 | f1=0.8017
+feature=education | value=Doctorate | n=84 | pos=63 | pred_pos=62 | precision=0.9032 | recall=0.8889 | f1=0.8960
+feature=education | value=HS-grad | n=2120 | pos=339 | pred_pos=81 | precision=0.9506 | recall=0.2271 | f1=0.3667
+feature=education | value=Masters | n=318 | pos=182 | pred_pos=197 | precision=0.8426 | recall=0.9121 | f1=0.8760
+feature=education | value=Preschool | n=9 | pos=0 | pred_pos=0 | precision=1.0000 | recall=1.0000 | f1=1.0000
+feature=education | value=Prof-school | n=114 | pos=83 | pred_pos=98 | precision=0.8061 | recall=0.9518 | f1=0.8729
+feature=education | value=Some-college | n=1475 | pos=280 | pred_pos=138 | precision=0.7464 | recall=0.3679 | f1=0.4928
+
+## feature: race
+feature=race | value=Amer-Indian-Eskimo | n=73 | pos=9 | pred_pos=4 | precision=0.7500 | recall=0.3333 | f1=0.4615
+feature=race | value=Asian-Pac-Islander | n=200 | pos=52 | pred_pos=51 | precision=0.6667 | recall=0.6538 | f1=0.6602
+feature=race | value=Black | n=662 | pos=93 | pred_pos=55 | precision=0.8000 | recall=0.4731 | f1=0.5946
+feature=race | value=Other | n=45 | pos=4 | pred_pos=4 | precision=1.0000 | recall=1.0000 | f1=1.0000
+feature=race | value=White | n=5533 | pos=1410 | pred_pos=1036 | precision=0.8069 | recall=0.5929 | f1=0.6836
+
+## feature: sex
+feature=sex | value=Female | n=2158 | pos=245 | pred_pos=142 | precision=0.8803 | recall=0.5102 | f1=0.6460
+feature=sex | value=Male | n=4355 | pos=1323 | pred_pos=1008 | precision=0.7897 | recall=0.6017 | f1=0.6830

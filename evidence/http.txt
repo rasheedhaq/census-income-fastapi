@@ -1,0 +1,32 @@
+# Real local HTTP evidence (CD16209)
+# Captured: 2026-11-27T10:31:33Z  Python: Python 3.13.16
+# Working directory: project root
+
+## Terminal 1 (server)
+$ python -m uvicorn main:app --host 127.0.0.1 --port 8000
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+
+## Terminal 2 (client)
+$ python request.py --base-url http://127.0.0.1:8000
+GET http://127.0.0.1:8000/
+Status: 200
+Body: {"message":"Welcome to the Census income prediction API."}
+
+Payload (high-income example): {"age": 52, "workclass": "Self-emp-inc", "fnlgt": 287927, "education": "HS-grad", "education-num": 9, "marital-status": "Married-civ-spouse", "occupation": "Exec-managerial", "relationship": "Wife", "race": "White", "sex": "Female", "capital-gain": 15024, "capital-loss": 0, "hours-per-week": 40, "native-country": "United-States"}
+POST http://127.0.0.1:8000/predict
+Status: 200
+Body: {"prediction":">50K"}
+Prediction: >50K
+
+Payload (low-income example): {"age": 23, "workclass": "Private", "fnlgt": 287927, "education": "11th", "education-num": 7, "marital-status": "Never-married", "occupation": "Handlers-cleaners", "relationship": "Own-child", "race": "White", "sex": "Male", "capital-gain": 0, "capital-loss": 0, "hours-per-week": 20, "native-country": "United-States"}
+POST http://127.0.0.1:8000/predict
+Status: 200
+Body: {"prediction":"<=50K"}
+Prediction: <=50K
+
+Exit status: 0
+
+## After stopping the server (failure handling check)
+$ python request.py --base-url http://127.0.0.1:8000 --timeout 3
+ERROR: request to http://127.0.0.1:8000 failed: HTTPConnectionPool(host='127.0.0.1', port=8000): Max retries exceeded with url: / (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8000): Failed to establish a new connection: [Errno 111] Connection refused"))
+Exit status: 1

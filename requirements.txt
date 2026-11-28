@@ -1,0 +1,18 @@
+# Supported environment: Python 3.13.
+# Keep existing compatible runtime pins; install with python -m pip.
+
+# API runtime and input validation
+fastapi==0.117.1
+uvicorn==0.36.0
+pydantic==2.11.9
+
+# Model training and data processing
+numpy==2.3.3
+pandas==2.3.2
+scikit-learn==1.7.2
+
+# Model/API tests, lint, and real HTTP requests
+pytest==9.0.3
+flake8==7.3.0
+httpx==0.28.1
+requests==2.33.0

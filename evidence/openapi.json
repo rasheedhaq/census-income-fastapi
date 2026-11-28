@@ -1,0 +1,242 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Census Income Classifier API",
+    "description": "Predicts whether income exceeds $50K/yr from Census data.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "Welcome",
+        "description": "Return a welcome message.",
+        "operationId": "welcome__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Welcome  Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/predict": {
+      "post": {
+        "summary": "Predict salary class",
+        "description": "Runs the saved RandomForest model with the fitted OneHotEncoder and LabelBinarizer on one Census record and returns '<=50K' or '>50K'.",
+        "operationId": "predict_predict_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CensusInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Prediction"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CensusInput": {
+        "properties": {
+          "age": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Age"
+          },
+          "workclass": {
+            "type": "string",
+            "title": "Workclass"
+          },
+          "fnlgt": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Fnlgt"
+          },
+          "education": {
+            "type": "string",
+            "title": "Education"
+          },
+          "education-num": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Education-Num"
+          },
+          "marital-status": {
+            "type": "string",
+            "title": "Marital-Status"
+          },
+          "occupation": {
+            "type": "string",
+            "title": "Occupation"
+          },
+          "relationship": {
+            "type": "string",
+            "title": "Relationship"
+          },
+          "race": {
+            "type": "string",
+            "title": "Race"
+          },
+          "sex": {
+            "type": "string",
+            "title": "Sex"
+          },
+          "capital-gain": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Capital-Gain"
+          },
+          "capital-loss": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Capital-Loss"
+          },
+          "hours-per-week": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Hours-Per-Week"
+          },
+          "native-country": {
+            "type": "string",
+            "title": "Native-Country"
+          }
+        },
+        "type": "object",
+        "required": [
+          "age",
+          "workclass",
+          "fnlgt",
+          "education",
+          "education-num",
+          "marital-status",
+          "occupation",
+          "relationship",
+          "race",
+          "sex",
+          "capital-gain",
+          "capital-loss",
+          "hours-per-week",
+          "native-country"
+        ],
+        "title": "CensusInput",
+        "description": "One Census record; hyphenated features use their original names.",
+        "examples": [
+          {
+            "age": 52,
+            "capital-gain": 15024,
+            "capital-loss": 0,
+            "education": "HS-grad",
+            "education-num": 9,
+            "fnlgt": 287927,
+            "hours-per-week": 40,
+            "marital-status": "Married-civ-spouse",
+            "native-country": "United-States",
+            "occupation": "Exec-managerial",
+            "race": "White",
+            "relationship": "Wife",
+            "sex": "Female",
+            "workclass": "Self-emp-inc"
+          }
+        ]
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Prediction": {
+        "properties": {
+          "prediction": {
+            "type": "string",
+            "title": "Prediction",
+            "examples": [
+              ">50K"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "prediction"
+        ],
+        "title": "Prediction",
+        "description": "Model output: the predicted salary class label."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

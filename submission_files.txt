@@ -1,0 +1,15 @@
+# Trained model and fitted preprocessing loaded by main.py
+model/model.pkl
+model/encoder.pkl
+model/lb.pkl
+
+# Additional supporting source
+starter/slice_evaluation.py
+
+# Deliverables and evidence
+model_card.md
+slice_output.txt
+request.py
+evidence/validation.txt
+evidence/http.txt
+evidence/openapi.json

@@ -1,0 +1,14 @@
+# Render Blueprint for the Census income FastAPI service.
+# Continuous deployment: Render auto-deploys new commits on the protected
+# main branch only after all GitHub CI checks (pytest + flake8) pass.
+# No secrets are required or stored in this file.
+services:
+  - type: web
+    name: census-income-fastapi
+    runtime: python
+    plan: free
+    branch: main
+    autoDeployTrigger: checksPass
+    buildCommand: python -m pip install -r requirements.txt
+    startCommand: python -m uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
