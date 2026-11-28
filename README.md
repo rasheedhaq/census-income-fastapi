@@ -1,6 +1,7 @@
-# Census Income Classifier served with FastAPI (CI/CD on GitHub Actions + Render)
+# Deploying an ML Model to a Cloud Application Platform with FastAPI
 
-A `RandomForestClassifier` trained on the Census income data, evaluated on
+Census income classifier (CI on GitHub Actions, CD on Render): a
+`RandomForestClassifier` trained on the Census income data, evaluated on
 categorical slices, tested with pytest, linted with flake8, served with
 FastAPI, and **continuously deployed to Render after GitHub Actions CI passes**.
 

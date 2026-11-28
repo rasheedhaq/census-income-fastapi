@@ -1,4 +1,4 @@
-# Command: python scripts/check.py  (Python 3.13.16, 2026-11-28T04:23:11Z)
+# Command: python scripts/check.py (Python 3.13.16, 2026-11-28T05:24:55Z)
 Running pytest
 ============================= test session starts ==============================
 platform linux -- Python 3.13.16, pytest-9.0.3, pluggy-1.7.0
@@ -16,7 +16,7 @@ tests/test_model.py .........                                            [100%]
     _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 13 passed, 1 warning in 3.61s =========================
+======================== 13 passed, 1 warning in 4.09s =========================
 Running flake8 --extend-exclude .venv
 Local tests and lint passed.
 Exit status: 0
