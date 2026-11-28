@@ -21,6 +21,34 @@ uploaded with "Zip File". The ZIP is made from a fresh clone and **includes
 | `screenshots/*.png` | `continuous_integration`, `continuous_deployment`, `live_get`, `live_post` |
 | `scripts/check.py`, `scripts/make_repo_zip.sh` | Local gate and complete-repository ZIP builder |
 
+## One-time Azure setup (learner's own accounts)
+
+1. App Service (Linux, Python 3.13):
+   ```sh
+   az login
+   az group create -n census-fastapi-rg -l eastus
+   az appservice plan create -g census-fastapi-rg -n census-fastapi-plan --is-linux --sku B1
+   az webapp create -g census-fastapi-rg -p census-fastapi-plan \
+     -n census-income-fastapi --runtime "PYTHON:3.13"
+   ```
+   If the name is taken, pick another and update `webAppName` in
+   `azure-pipelines.yml`. Live URL: `https://<webAppName>.azurewebsites.net`.
+2. Azure DevOps: create a project and a **private** Azure Repos repo, then
+   from this folder:
+   ```sh
+   git remote add origin https://dev.azure.com/<org>/<project>/_git/<repo>
+   git push -u origin main
+   ```
+3. Project settings > Service connections > New > Azure Resource Manager
+   (workload identity federation), scope the resource group above, name it
+   `census-fastapi-azure`, and grant access to all pipelines.
+4. Pipelines > New pipeline > Azure Repos Git > this repo > Existing YAML >
+   `/azure-pipelines.yml` > Run. Approve the `production` environment if
+   prompted. Both CI and CD stages must be green.
+5. Capture the four screenshots (see `screenshots/README.md`), save them in
+   `screenshots/` with the exact names, fill the repository URL and live URL
+   in `README.md`, then commit and `git push` (this run also redeploys).
+
 ## Before submitting
 
 1. `python scripts/check.py` exits 0 locally.
