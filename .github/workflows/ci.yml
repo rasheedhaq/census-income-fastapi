@@ -1,8 +1,9 @@
 name: CI
 
 # Runs pytest and flake8 on every push and pull request to main.
-# Render (render.yaml, autoDeployTrigger: checksPass) deploys main only
-# after this workflow's checks pass, so no deploy secret is stored here.
+# main is protected: a pull request merges only after this job passes, and
+# Render auto-deploys main through its GitHub integration, so no deploy
+# secret is stored here.
 on:
   push:
     branches: [main]

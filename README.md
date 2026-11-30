@@ -36,33 +36,37 @@ and `python -m flake8`. Any failure fails the check.
 
 ## Continuous deployment (Render)
 
-`render.yaml` is a Render Blueprint for the web service
-`census-income-fastapi`, live at
-https://census-income-fastapi-03fz.onrender.com and linked to this
-repository's `main` branch through Render's GitHub integration:
-
-- `branch: main` - deploys only the protected `main` branch.
-- `autoDeployTrigger: checksPass` - automatic deploy is **enabled**, but
-  Render deploys a new `main` commit only after all its GitHub CI checks
-  (pytest + flake8) pass. A failing check blocks the deploy.
-- Build: `python -m pip install -r requirements.txt`; start:
-  `python -m uvicorn main:app --host 0.0.0.0 --port $PORT`; health check `/`.
-- Python 3.13 is selected by `.python-version`.
-- No secrets, API keys or deploy hooks are used or stored anywhere.
+The Render web service `census-income-fastapi`, live at
+https://census-income-fastapi-03fz.onrender.com, is connected to this
+repository through Render's GitHub integration and deploys the protected
+`main` branch with **Auto-Deploy** enabled: every merge into `main` is built
+and deployed automatically. No secrets, API keys or deploy hooks are used or
+stored anywhere.
 
 Render's deploy history (`screenshots/continuous_deployment.png`) shows the
 merges of pull requests #3 (`037afc3`) and #4 (`3029917`) into `main`
 deployed automatically (trigger **Auto-Deploy**).
 
-`main` is protected on GitHub (Settings > Branches): a pull request is
-required before merging, the status check `pytest and flake8 (Python 3.13)`
-must pass on an up-to-date branch, the rule also applies to administrators,
-and force pushes and branch deletion are blocked. Every change therefore
-reaches `main` only through a pull request whose CI passed, and Render
-deploys it only after the CI checks on the `main` commit pass. The protection
-is publicly verifiable without logging in:
+pytest and flake8 pass before anything is deployed. `main` is protected on
+GitHub (Settings > Branches): a pull request is required before merging, the
+status check `pytest and flake8 (Python 3.13)` must pass on an up-to-date
+branch, the rule also applies to administrators, and force pushes and branch
+deletion are blocked. Every change therefore reaches `main`, the only branch
+Render deploys, through a pull request whose CI passed. The protection is
+publicly verifiable without logging in:
 https://api.github.com/repos/rasheedhaq/census-income-fastapi/branches/main
 (`"protected": true`, required check `pytest and flake8 (Python 3.13)`).
+
+`render.yaml` is the Render Blueprint (infrastructure as code) for this
+service:
+
+- `branch: main` - deploys only the protected `main` branch.
+- `autoDeployTrigger: checksPass` - Render's "After CI Checks Pass"
+  Auto-Deploy mode; with it, Render also waits for the CI check on the
+  `main` commit itself before deploying.
+- Build: `python -m pip install -r requirements.txt`; start:
+  `python -m uvicorn main:app --host 0.0.0.0 --port $PORT`; health check `/`.
+- Python 3.13 is selected by `.python-version`.
 
 ## Query the live API
 
