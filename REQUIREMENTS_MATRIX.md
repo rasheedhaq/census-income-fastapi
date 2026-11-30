@@ -10,9 +10,8 @@ protected-branch evidence and a live-URL placeholder still in the README.
   https://github.com/rasheedhaq/census-income-fastapi/actions/runs/46394609731
 - Live API: https://census-income-fastapi-03fz.onrender.com
 
-Status key: **Done** = implemented and verified (locally, on GitHub or on the
-live API); **Pending capture** = verified, but the screenshot needs the
-learner's logged-in Render dashboard session.
+Status key: **Done** = implemented and verified (locally, on GitHub, on the
+Render dashboard or on the live API).
 
 | # | Spec (failed) | Reviewer requirement | Implementation | Evidence | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -28,8 +27,8 @@ learner's logged-in Render dashboard session.
 | 2d | Query live API | Screenshot of the API documentation | browser on the live https://census-income-fastapi-03fz.onrender.com/docs with `GET /` and `POST /predict` (example body) | `screenshots/example.png` | Done |
 | 3a | CD deploy | Deploy to a cloud platform (Render, Heroku, ...) | Render web service `census-income-fastapi` from the `render.yaml` Blueprint | https://census-income-fastapi-03fz.onrender.com | Done |
 | 3b | CD deploy | Deploy from protected main/master branch | `branch: main`; `main` protected: PR required, required check `pytest and flake8 (Python 3.13)`, up to date, admins included | public API https://api.github.com/repos/rasheedhaq/census-income-fastapi/branches/main (`protected: true`), `screenshots/branch_protection.png` | Done |
-| 3c | CD deploy | Deploy only after pytest and flake8 pass | `autoDeployTrigger: checksPass` (Render waits for the GitHub CI check) | `render.yaml`, Render settings | Done (config); screenshot Pending capture |
-| 3d | CD deploy | Automatic deployment enabled | Auto-Deploy "After CI Checks Pass" on branch `main` | `screenshots/continuous_deployment.png` | Pending capture |
+| 3c | CD deploy | Deploy only after pytest and flake8 pass | `autoDeployTrigger: checksPass` (Render waits for the GitHub CI check on the `main` commit); `main` accepts only pull requests whose CI check passed (3b) | `render.yaml`, branch protection (3b) | Done |
+| 3d | CD deploy | Automatic deployment enabled | Auto-Deploy of branch `main` from the `render.yaml` Blueprint | `screenshots/continuous_deployment.png` (merges `037afc3` and `3029917` deployed by Auto-Deploy) | Done |
 | 3e | CD deploy | No secrets in source, history, screenshots or YAML | no keys/hooks needed; `.gitignore` blocks env/keys | grep scan | Done |
 | 3f | CD deploy | Browser GET on live root domain | `GET /` returns the welcome message (status 200) | `evidence/live_api.txt`, `screenshots/live_get.png` | Done |
 | 3g | CD deploy | README has the real live URL (no placeholder) | README links to the repo, CI, live API and `/docs` | `README.md` | Done |

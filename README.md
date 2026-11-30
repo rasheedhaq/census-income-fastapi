@@ -50,6 +50,10 @@ repository's `main` branch through Render's GitHub integration:
 - Python 3.13 is selected by `.python-version`.
 - No secrets, API keys or deploy hooks are used or stored anywhere.
 
+Render's deploy history (`screenshots/continuous_deployment.png`) shows the
+merges of pull requests #3 (`037afc3`) and #4 (`3029917`) into `main`
+deployed automatically (trigger **Auto-Deploy**).
+
 `main` is protected on GitHub (Settings > Branches): a pull request is
 required before merging, the status check `pytest and flake8 (Python 3.13)`
 must pass on an up-to-date branch, the rule also applies to administrators,
@@ -97,7 +101,7 @@ Stored in `screenshots/` (details in `screenshots/README.md`):
 | File | Shows |
 | --- | --- |
 | `continuous_integration.png` | Successful GitHub Actions **CI** run on `main` (pytest + flake8) |
-| `continuous_deployment.png` | Render service auto-deploying `main` after CI checks pass |
+| `continuous_deployment.png` | Render deploy history: service linked to this repo's `main`; merges to `main` deployed automatically (trigger **Auto-Deploy**) |
 | `branch_protection.png` | Protection on `main` (owner's `gh api` output): PR and the CI check required |
 | `example.png` | Browser on the live API docs (`/docs`) with `GET /` and `POST /predict` |
 | `live_get.png` | Browser GET on the live root URL (address bar and response) |

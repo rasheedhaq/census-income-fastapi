@@ -21,6 +21,7 @@ render.yaml
 live_post.py
 evidence/live_api.txt
 screenshots/continuous_integration.png
+screenshots/continuous_deployment.png
 screenshots/example.png
 screenshots/live_get.png
 screenshots/live_post.png
