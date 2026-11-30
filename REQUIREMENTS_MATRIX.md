@@ -12,7 +12,7 @@ protected-branch evidence and a live-URL placeholder still in the README.
 
 Status key: **Done** = implemented and verified (locally, on GitHub or on the
 live API); **Pending capture** = verified, but the screenshot needs the
-learner's logged-in GitHub/Render session, browser address bar or terminal.
+learner's logged-in Render dashboard session.
 
 | # | Spec (failed) | Reviewer requirement | Implementation | Evidence | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -24,12 +24,12 @@ learner's logged-in GitHub/Render session, browser address bar or terminal.
 | 1f | Git + CI | Accessible GitHub repo URL or `continuous_integration.png` | public repo `rasheedhaq/census-income-fastapi`, CI green on `main` | repo URL, CI run URL, `screenshots/continuous_integration.png` | Done |
 | 2a | Query live API | Script uses `requests` to POST to the deployed API | `live_post.py` (refuses localhost) | file | Done |
 | 2b | Query live API | Prints inference result and HTTP status code | prints `Status code:` and `Result:` | file | Done |
-| 2c | Query live API | Response comes from the deployed API, not local | `--url` = https://census-income-fastapi-03fz.onrender.com: status 200, `>50K` | `evidence/live_api.txt`, `screenshots/live_post.png` | Done (live); screenshot Pending capture |
-| 2d | Query live API | Screenshot of the API documentation | live `/docs` with `GET /` and `POST /predict` (example body) | `screenshots/example.png` | Done |
+| 2c | Query live API | Response comes from the deployed API, not local | `--url` = https://census-income-fastapi-03fz.onrender.com: status 200, `>50K` | `evidence/live_api.txt`, `screenshots/live_post.png` | Done |
+| 2d | Query live API | Screenshot of the API documentation | browser on the live https://census-income-fastapi-03fz.onrender.com/docs with `GET /` and `POST /predict` (example body) | `screenshots/example.png` | Done |
 | 3a | CD deploy | Deploy to a cloud platform (Render, Heroku, ...) | Render web service `census-income-fastapi` from the `render.yaml` Blueprint | https://census-income-fastapi-03fz.onrender.com | Done |
-| 3b | CD deploy | Deploy from protected main/master branch | `branch: main`; `main` protected: PR required, required check `pytest and flake8 (Python 3.13)`, up to date, admins included | GitHub API `protected: true`, `screenshots/branch_protection.png` | Done (API); screenshot Pending capture |
+| 3b | CD deploy | Deploy from protected main/master branch | `branch: main`; `main` protected: PR required, required check `pytest and flake8 (Python 3.13)`, up to date, admins included | public API https://api.github.com/repos/rasheedhaq/census-income-fastapi/branches/main (`protected: true`), `screenshots/branch_protection.png` | Done |
 | 3c | CD deploy | Deploy only after pytest and flake8 pass | `autoDeployTrigger: checksPass` (Render waits for the GitHub CI check) | `render.yaml`, Render settings | Done (config); screenshot Pending capture |
 | 3d | CD deploy | Automatic deployment enabled | Auto-Deploy "After CI Checks Pass" on branch `main` | `screenshots/continuous_deployment.png` | Pending capture |
 | 3e | CD deploy | No secrets in source, history, screenshots or YAML | no keys/hooks needed; `.gitignore` blocks env/keys | grep scan | Done |
-| 3f | CD deploy | Browser GET on live root domain | `GET /` returns the welcome message (status 200) | `evidence/live_api.txt`, `screenshots/live_get.png` | Done (live); screenshot Pending capture |
+| 3f | CD deploy | Browser GET on live root domain | `GET /` returns the welcome message (status 200) | `evidence/live_api.txt`, `screenshots/live_get.png` | Done |
 | 3g | CD deploy | README has the real live URL (no placeholder) | README links to the repo, CI, live API and `/docs` | `README.md` | Done |
