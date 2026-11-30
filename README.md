@@ -55,7 +55,10 @@ required before merging, the status check `pytest and flake8 (Python 3.13)`
 must pass on an up-to-date branch, the rule also applies to administrators,
 and force pushes and branch deletion are blocked. Every change therefore
 reaches `main` only through a pull request whose CI passed, and Render
-deploys it only after the CI checks on the `main` commit pass.
+deploys it only after the CI checks on the `main` commit pass. The protection
+is publicly verifiable without logging in:
+https://api.github.com/repos/rasheedhaq/census-income-fastapi/branches/main
+(`"protected": true`, required check `pytest and flake8 (Python 3.13)`).
 
 ## Query the live API
 
@@ -95,9 +98,9 @@ Stored in `screenshots/` (details in `screenshots/README.md`):
 | --- | --- |
 | `continuous_integration.png` | Successful GitHub Actions **CI** run on `main` (pytest + flake8) |
 | `continuous_deployment.png` | Render service auto-deploying `main` after CI checks pass |
-| `branch_protection.png` | Protection rule on `main` requiring a PR and the CI check |
-| `example.png` | Live API docs (`/docs`) with `GET /` and `POST /predict` |
-| `live_get.png` | Browser GET on the live root URL |
+| `branch_protection.png` | Protection on `main` (owner's `gh api` output): PR and the CI check required |
+| `example.png` | Browser on the live API docs (`/docs`) with `GET /` and `POST /predict` |
+| `live_get.png` | Browser GET on the live root URL (address bar and response) |
 | `live_post.png` | `live_post.py` POST to the live API: status code and inference |
 
 The rubric mapping is in `REQUIREMENTS_MATRIX.md`.
