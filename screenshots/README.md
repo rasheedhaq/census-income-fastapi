@@ -1,15 +1,17 @@
-# Evidence screenshots (to be captured by the learner)
+# Evidence screenshots
 
-These must come from the real GitHub repository and the real Render
-deployment. None of them are faked or generated locally.
+Captured from the real GitHub repository
+(https://github.com/rasheedhaq/census-income-fastapi) and the real Render
+deployment (https://census-income-fastapi-03fz.onrender.com). None of them
+are faked or generated locally.
 
-| File | What it must show |
+| File | What it shows |
 | --- | --- |
-| `continuous_integration.png` | GitHub Actions "CI" run on `main` with pytest (13 passed) and flake8 green |
-| `continuous_deployment.png` | Render service Settings showing Auto-Deploy "After CI Checks Pass" on branch `main`, plus Events showing a successful deploy of the latest `main` commit |
-| `live_get.png` | Browser on the live root URL `https://<service>.onrender.com/` showing the welcome message |
-| `live_post.png` | Terminal running `python live_post.py --url https://<service>.onrender.com` showing status code 200 and the prediction |
-| `example.png` | Browser on the live API docs `https://<service>.onrender.com/docs`, `POST /predict` expanded with the example request body |
+| `continuous_integration.png` | GitHub Actions "CI" run on `main`: job `pytest and flake8 (Python 3.13)` succeeded (13 tests passed, flake8 clean) |
+| `continuous_deployment.png` | Render service `census-income-fastapi` linked to `rasheedhaq/census-income-fastapi` branch `main`, Auto-Deploy "After CI Checks Pass", and a successful deploy of the latest `main` commit |
+| `live_get.png` | Browser on the live root URL https://census-income-fastapi-03fz.onrender.com/ showing the welcome message |
+| `live_post.png` | Terminal running `python live_post.py --url https://census-income-fastapi-03fz.onrender.com` showing status code 200 and the prediction |
+| `example.png` | Live API docs https://census-income-fastapi-03fz.onrender.com/docs with `GET /` and `POST /predict` (expanded, example request body) |
 | `branch_protection.png` | (Supporting) GitHub Settings > Branches rule for `main`: pull request required and status check `pytest and flake8 (Python 3.13)` required |
 
-Do not include any URL that contains a deploy hook key or token.
+No screenshot contains a token, key, cookie or deploy-hook URL.

@@ -1,8 +1,9 @@
 """POST one Census record to the DEPLOYED API and print status and result.
 
 Usage:
-    python live_post.py --url https://<your-service>.onrender.com
-    LIVE_API_URL=https://<your-service>.onrender.com python live_post.py
+    python live_post.py --url https://census-income-fastapi-03fz.onrender.com
+    export LIVE_API_URL=https://census-income-fastapi-03fz.onrender.com
+    python live_post.py
 """
 
 import argparse

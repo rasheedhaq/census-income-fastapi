@@ -13,3 +13,12 @@ request.py
 evidence/validation.txt
 evidence/http.txt
 evidence/openapi.json
+
+# CI/CD and live API evidence
+.github/workflows/ci.yml
+render.yaml
+.python-version
+live_post.py
+evidence/live_api.txt
+screenshots/continuous_integration.png
+screenshots/example.png
