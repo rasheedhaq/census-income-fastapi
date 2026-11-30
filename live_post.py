@@ -1,8 +1,8 @@
 """POST one Census record to the DEPLOYED API and print status and result.
 
 Usage:
-    python live_post.py --url https://<your-app>.azurewebsites.net
-    LIVE_API_URL=https://<your-app>.azurewebsites.net python live_post.py
+    python live_post.py --url https://<your-service>.onrender.com
+    LIVE_API_URL=https://<your-service>.onrender.com python live_post.py
 """
 
 import argparse

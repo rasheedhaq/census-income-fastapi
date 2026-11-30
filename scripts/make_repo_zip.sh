@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Build the complete-repository submission ZIP (includes .git) from a fresh
-# clone, following the Udacity Azure DevOps ZIP instructions.
+# clone (GitHub or Azure Repos), following the Udacity ZIP instructions.
 #
 # Usage: scripts/make_repo_zip.sh <clone-url-or-path> [parent-dir]
-#   clone URL: https://dev.azure.com/<org>/<project>/_git/<repo>
-#   (authenticate via Git Credential Manager; never put a PAT in the URL)
+#   clone URL: https://github.com/<user>/<repo>.git
+#   (never put a token or PAT in the URL)
 set -euo pipefail
 
 SRC="${1:?usage: $0 <clone-url-or-path> [parent-dir]}"
@@ -29,13 +29,14 @@ test -z "$(git status --porcelain)" || { echo "ERROR: tree not clean" >&2; exit 
 git fsck --full
 
 missing=0
-for f in README.md azure-pipelines.yml main.py live_post.py request.py \
+for f in README.md .github/workflows/ci.yml render.yaml .python-version main.py live_post.py request.py \
          requirements.txt model_card.md slice_output.txt \
          model/model.pkl model/encoder.pkl model/lb.pkl data/census.csv \
          tests/test_api.py tests/test_model.py \
          screenshots/continuous_integration.png \
          screenshots/continuous_deployment.png \
-         screenshots/live_get.png screenshots/live_post.png; do
+         screenshots/live_get.png screenshots/live_post.png \
+         screenshots/example.png; do
   [ -f "$f" ] || { echo "MISSING: $f" >&2; missing=1; }
 done
 [ "$missing" -eq 0 ] || { echo "ERROR: required files missing" >&2; exit 1; }

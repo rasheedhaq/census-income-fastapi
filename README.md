@@ -1,16 +1,12 @@
 # Deploying an ML Model to a Cloud Application Platform with FastAPI
 
-Repository platform: Azure DevOps
-Repository URL: https://dev.azure.com/<organization>/<project>/_git/<repository>
-This repository is private. The submitted complete-repository ZIP contains the .git directory with the full commit history.
+Census income classifier (CI on GitHub Actions, CD on Render): a
+`RandomForestClassifier` trained on the Census income data, evaluated on
+categorical slices, tested with pytest, linted with flake8, served with
+FastAPI, and **continuously deployed to Render after GitHub Actions CI passes**.
 
-Census income classifier (CI/CD on Azure Pipelines, hosted on Azure App
-Service): a `RandomForestClassifier` trained on the Census income data,
-evaluated on categorical slices, tested with pytest, linted with flake8,
-served with FastAPI, and **continuously deployed to Azure App Service after
-the Azure Pipelines CI stage passes**.
-
-- Live API (Azure App Service): `<LIVE_API_URL>`  <!-- e.g. https://census-income-fastapi.azurewebsites.net -->
+- GitHub repository: `<GITHUB_REPO_URL>`  <!-- fill in after pushing -->
+- Live API (Render): `<LIVE_API_URL>`     <!-- e.g. https://census-income-fastapi.onrender.com -->
 - Interactive docs: `<LIVE_API_URL>/docs`
 
 ## Quick start (local, Python 3.13)
@@ -26,32 +22,30 @@ python request.py --base-url http://127.0.0.1:8000   # local GET + POST
 
 The trained artifacts in `model/` are committed; serving never retrains.
 
-## Continuous integration (Azure Pipelines)
+## Continuous integration (GitHub Actions)
 
-`azure-pipelines.yml`, stage **CI** (job `pytest and flake8`), runs on every
-push to `main` and every pull request into `main`. On `ubuntu-latest` it
-selects Python 3.13 (the development version, `UsePythonVersion@0`),
-installs `requirements.txt`, runs `python -m pytest -v` and
-`python -m flake8 --extend-exclude .venv`. Any failure fails the run. The
-tested code plus the trained model (`model/*.pkl`) is published as the
-pipeline artifact `app`.
+`.github/workflows/ci.yml` (workflow name **CI**, job
+`pytest and flake8 (Python 3.13)`) runs on every push and pull request to
+`main`. It installs `requirements.txt` on the Python version in
+`.python-version` (3.13, the development version), runs `python -m pytest -v`
+and `python -m flake8`. Any failure fails the check.
 
-## Continuous deployment (Azure App Service)
+## Continuous deployment (Render)
 
-Stage **CD** of `azure-pipelines.yml` deploys automatically:
+`render.yaml` is a Render Blueprint for the web service
+`census-income-fastapi`:
 
-- `dependsOn: CI` + `succeeded()` - deploys only when pytest and flake8 pass.
-- Only for pushes to `refs/heads/main` (never for pull requests).
-- `AzureWebApp@1` deploys the `app` artifact to the Linux web app
-  `census-income-fastapi` (runtime `PYTHON|3.13`), start command
-  `python -m uvicorn main:app --host 0.0.0.0 --port 8000`,
-  `SCM_DO_BUILD_DURING_DEPLOYMENT=true` so App Service installs
-  `requirements.txt`.
-- Azure credentials live only in the Azure DevOps service connection
-  `census-fastapi-azure`; no secrets, keys or PATs are in the repository.
+- `branch: main` - deploys only the protected `main` branch.
+- `autoDeployTrigger: checksPass` - automatic deploy is **enabled**, but
+  Render deploys a new `main` commit only after all its GitHub CI checks
+  (pytest + flake8) pass. A failing check blocks the deploy.
+- Build: `python -m pip install -r requirements.txt`; start:
+  `python -m uvicorn main:app --host 0.0.0.0 --port $PORT`; health check `/`.
+- Python 3.13 is selected by `.python-version`.
+- No secrets, API keys or deploy hooks are used or stored anywhere.
 
-Branch policy on `main` (Repos > Branches > Policies): require a pull request
-and add a build validation policy for this pipeline.
+`main` is protected on GitHub (Settings > Branches): require a pull request
+and require the status check `pytest and flake8 (Python 3.13)` to pass.
 
 ## Query the live API
 
@@ -73,14 +67,15 @@ Result: {'prediction': '>50K'}
 Model inference: >50K
 ```
 
-A cold App Service instance may take up to a minute to answer the first
-request, so the script uses a 60 s timeout.
+The free Render instance sleeps when idle; the first request may take up to
+a minute, so the script uses a 60 s timeout.
 
 ## Evidence screenshots
 
 Stored in `screenshots/` (see `screenshots/README.md`):
 `continuous_integration.png`, `continuous_deployment.png`, `live_get.png`,
-`live_post.png`. The rubric mapping is in `REQUIREMENTS_MATRIX.md`.
+`live_post.png`, `example.png` (live `/docs` page) and the supporting
+`branch_protection.png`. The rubric mapping is in `REQUIREMENTS_MATRIX.md`.
 
 ## Implementation details
 
@@ -152,5 +147,5 @@ invalid prediction. Output is recorded in `evidence/http.txt`.
   artifacts, and a validation (422) case.
 - `python scripts/check.py` runs pytest and flake8; see `evidence/validation.txt`.
 - `submission_files.txt` lists the artifacts and additional supporting files.
-- `scripts/make_repo_zip.sh <azure-repos-url>` builds the complete-repository
-  submission ZIP (with `.git`) from a fresh clone and verifies it.
+- `scripts/make_repo_zip.sh <github-repo-url>` builds a complete-repository
+  ZIP (with `.git`) from a fresh clone and verifies it.

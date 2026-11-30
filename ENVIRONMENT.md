@@ -52,5 +52,5 @@ on failure (including no tests), and prints success only after both pass.
 The optional local `.venv` is excluded from linting, not unfinished source.
 The pristine starter is intentionally incomplete and is not expected to pass.
 `sanitycheck.py` remains optional interactive heuristic guidance, not a gate.
-The same pytest and flake8 gates run in the Azure Pipelines CI stage
-(`azure-pipelines.yml`), and its CD stage deploys to Azure App Service only after CI passes.
+The same pytest and flake8 gates run in GitHub Actions CI (`.github/workflows/ci.yml`),
+and Render deploys only after that CI passes (`render.yaml`).

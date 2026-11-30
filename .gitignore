@@ -72,7 +72,7 @@ target/
 # Jupyter Notebook
 .ipynb_checkpoints
 
-# pyenv: .python-version is tracked (documents the Python version)
+# pyenv: .python-version is tracked (CI and Render read it)
 
 # celery beat schedule file
 celerybeat-schedule
@@ -112,7 +112,7 @@ dmypy.json
 # Generated models stay ignored by default. Add only the final model and
 # fitted preprocessing artifacts required for inference (see README # Model).
 *.pkl
-# Final inference artifacts are committed so the deployed app serves without retraining.
+# Final inference artifacts are committed so Render serves without retraining.
 !model/*.pkl
 *.joblib
 *.h5
@@ -188,6 +188,8 @@ screenshots/*.jpeg
 !screenshots/continuous_deployment.png
 !screenshots/live_get.png
 !screenshots/live_post.png
+!screenshots/example.png
+!screenshots/branch_protection.png
 
 # API keys and secrets
 *.key
