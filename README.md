@@ -5,9 +5,13 @@ Census income classifier (CI on GitHub Actions, CD on Render): a
 categorical slices, tested with pytest, linted with flake8, served with
 FastAPI, and **continuously deployed to Render after GitHub Actions CI passes**.
 
-- GitHub repository: `<GITHUB_REPO_URL>`  <!-- fill in after pushing -->
-- Live API (Render): `<LIVE_API_URL>`     <!-- e.g. https://census-income-fastapi.onrender.com -->
-- Interactive docs: `<LIVE_API_URL>/docs`
+- GitHub repository: https://github.com/rasheedhaq/census-income-fastapi
+- CI runs (GitHub Actions, workflow **CI**):
+  https://github.com/rasheedhaq/census-income-fastapi/actions/workflows/ci.yml
+- Live API (Render): https://census-income-fastapi-03fz.onrender.com
+  - `GET https://census-income-fastapi-03fz.onrender.com/` - welcome message
+  - `POST https://census-income-fastapi-03fz.onrender.com/predict` - model inference
+- Interactive docs: https://census-income-fastapi-03fz.onrender.com/docs
 
 ## Quick start (local, Python 3.13)
 
@@ -33,7 +37,9 @@ and `python -m flake8`. Any failure fails the check.
 ## Continuous deployment (Render)
 
 `render.yaml` is a Render Blueprint for the web service
-`census-income-fastapi`:
+`census-income-fastapi`, live at
+https://census-income-fastapi-03fz.onrender.com and linked to this
+repository's `main` branch through Render's GitHub integration:
 
 - `branch: main` - deploys only the protected `main` branch.
 - `autoDeployTrigger: checksPass` - automatic deploy is **enabled**, but
@@ -44,8 +50,12 @@ and `python -m flake8`. Any failure fails the check.
 - Python 3.13 is selected by `.python-version`.
 - No secrets, API keys or deploy hooks are used or stored anywhere.
 
-`main` is protected on GitHub (Settings > Branches): require a pull request
-and require the status check `pytest and flake8 (Python 3.13)` to pass.
+`main` is protected on GitHub (Settings > Branches): a pull request is
+required before merging, the status check `pytest and flake8 (Python 3.13)`
+must pass on an up-to-date branch, the rule also applies to administrators,
+and force pushes and branch deletion are blocked. Every change therefore
+reaches `main` only through a pull request whose CI passed, and Render
+deploys it only after the CI checks on the `main` commit pass.
 
 ## Query the live API
 
@@ -54,28 +64,43 @@ API (it refuses localhost) and prints the HTTP status code and the model
 inference result:
 
 ```sh
-python live_post.py --url <LIVE_API_URL>
-# or: LIVE_API_URL=<LIVE_API_URL> python live_post.py
+python live_post.py --url https://census-income-fastapi-03fz.onrender.com
+# or:
+export LIVE_API_URL=https://census-income-fastapi-03fz.onrender.com
+python live_post.py
 ```
 
-Expected output:
+Output against the live service:
 
 ```text
-POST <LIVE_API_URL>/predict
+POST https://census-income-fastapi-03fz.onrender.com/predict
 Status code: 200
 Result: {'prediction': '>50K'}
 Model inference: >50K
 ```
+
+A browser GET on https://census-income-fastapi-03fz.onrender.com/ returns
+`{"message":"Welcome to the Census income prediction API."}`. The full live
+transcript (GET `/`, `/docs`, POST for both classes and an invalid body
+returning 422) is in `evidence/live_api.txt`.
 
 The free Render instance sleeps when idle; the first request may take up to
 a minute, so the script uses a 60 s timeout.
 
 ## Evidence screenshots
 
-Stored in `screenshots/` (see `screenshots/README.md`):
-`continuous_integration.png`, `continuous_deployment.png`, `live_get.png`,
-`live_post.png`, `example.png` (live `/docs` page) and the supporting
-`branch_protection.png`. The rubric mapping is in `REQUIREMENTS_MATRIX.md`.
+Stored in `screenshots/` (details in `screenshots/README.md`):
+
+| File | Shows |
+| --- | --- |
+| `continuous_integration.png` | Successful GitHub Actions **CI** run on `main` (pytest + flake8) |
+| `continuous_deployment.png` | Render service auto-deploying `main` after CI checks pass |
+| `branch_protection.png` | Protection rule on `main` requiring a PR and the CI check |
+| `example.png` | Live API docs (`/docs`) with `GET /` and `POST /predict` |
+| `live_get.png` | Browser GET on the live root URL |
+| `live_post.png` | `live_post.py` POST to the live API: status code and inference |
+
+The rubric mapping is in `REQUIREMENTS_MATRIX.md`.
 
 ## Implementation details
 
@@ -147,5 +172,6 @@ invalid prediction. Output is recorded in `evidence/http.txt`.
   artifacts, and a validation (422) case.
 - `python scripts/check.py` runs pytest and flake8; see `evidence/validation.txt`.
 - `submission_files.txt` lists the artifacts and additional supporting files.
-- `scripts/make_repo_zip.sh <github-repo-url>` builds a complete-repository
-  ZIP (with `.git`) from a fresh clone and verifies it.
+- `scripts/make_repo_zip.sh https://github.com/rasheedhaq/census-income-fastapi.git`
+  builds a complete-repository ZIP (with `.git`) from a fresh clone and
+  verifies it.

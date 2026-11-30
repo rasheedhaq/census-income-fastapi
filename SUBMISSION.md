@@ -1,8 +1,10 @@
 # Submission contract (resubmission, attempt 3)
 
-Primary route: **GitHub repository URL** (CI/CD must be visible to the
-reviewer). The ZIP built by `scripts/make_repo_zip.sh` from a fresh clone
-(includes `.git`) is a backup copy of the same repository.
+Primary route: **GitHub repository URL**
+https://github.com/rasheedhaq/census-income-fastapi (public; CI/CD visible to
+the reviewer). Live API: https://census-income-fastapi-03fz.onrender.com.
+The ZIP built by `scripts/make_repo_zip.sh` from a fresh clone (includes
+`.git`) is a copy of the same repository.
 
 ## Required layout
 
@@ -18,7 +20,7 @@ reviewer). The ZIP built by `scripts/make_repo_zip.sh` from a fresh clone
 | `live_post.py` | POST to the **live** API, prints status code and result |
 | `data/census.csv`, `model/*.pkl` | Data and trained artifacts (no retraining to serve) |
 | `model_card.md`, `slice_output.txt` | Model card and slice metrics |
-| `evidence/*` | Local validation, HTTP and OpenAPI evidence |
+| `evidence/*` | Local validation, local HTTP, live API transcript and OpenAPI evidence |
 | `screenshots/*.png` | `continuous_integration`, `continuous_deployment`, `live_get`, `live_post`, `example`, `branch_protection` |
 | `scripts/check.py`, `scripts/make_repo_zip.sh`, `submission_files.txt` | Local gate and fresh-clone ZIP builder |
 
@@ -27,7 +29,8 @@ reviewer). The ZIP built by `scripts/make_repo_zip.sh` from a fresh clone
 1. `python scripts/check.py` exits 0 locally.
 2. The latest **CI** run on `main` in GitHub Actions is green.
 3. Render shows Auto-Deploy "After CI Checks Pass" and a live deploy.
-4. `python live_post.py --url <LIVE_API_URL>` prints `Status code: 200`.
+4. `python live_post.py --url https://census-income-fastapi-03fz.onrender.com`
+   prints `Status code: 200`.
 5. All screenshots listed in `screenshots/README.md` are committed.
 6. `README.md` contains the real repository and live URLs.
 7. No secrets anywhere (code, history, YAML, screenshots).
@@ -36,5 +39,5 @@ Build the backup ZIP (fresh clone with `.git`; refuses to overwrite and
 fails if a required screenshot is missing):
 
 ```sh
-scripts/make_repo_zip.sh https://github.com/<user>/<repo>.git
+scripts/make_repo_zip.sh https://github.com/rasheedhaq/census-income-fastapi.git
 ```

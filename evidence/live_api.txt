@@ -1,0 +1,30 @@
+# Live API evidence (Render web service census-income-fastapi)
+# Captured: 2026-11-30T10:27:15Z  Python 3.13.16
+# Working directory: project root
+
+## GET / (root domain)
+$ curl -s -w '\nHTTP status: %{http_code}\n' https://census-income-fastapi-03fz.onrender.com/
+{"message":"Welcome to the Census income prediction API."}
+HTTP status: 200
+
+## GET /docs (FastAPI interactive documentation)
+$ curl -s -w '\nHTTP status: %{http_code}\n' https://census-income-fastapi-03fz.onrender.com/docs | grep -E '<title>|HTTP status'
+<title>Census Income Classifier API - Swagger UI</title>
+HTTP status: 200
+
+## POST /predict with live_post.py (requests)
+$ python live_post.py --url https://census-income-fastapi-03fz.onrender.com
+POST https://census-income-fastapi-03fz.onrender.com/predict
+Status code: 200
+Result: {'prediction': '>50K'}
+Model inference: >50K
+Exit status: 0
+
+## POST /predict, low-income example
+$ curl -s -w '\nHTTP status: %{http_code}\n' -H 'Content-Type: application/json' -d '{"age": 23, "workclass": "Private", "fnlgt": 287927, "education": "11th", "education-num": 7, "marital-status": "Never-married", "occupation": "Handlers-cleaners", "relationship": "Own-child", "race": "White", "sex": "Male", "capital-gain": 0, "capital-loss": 0, "hours-per-week": 20, "native-country": "United-States"}' https://census-income-fastapi-03fz.onrender.com/predict
+{"prediction":"<=50K"}
+HTTP status: 200
+
+## POST /predict, invalid body (validation error expected)
+$ curl -s -o /dev/null -w 'HTTP status: %{http_code}\n' -H 'Content-Type: application/json' -d '{"age": "not-a-number"}' https://census-income-fastapi-03fz.onrender.com/predict
+HTTP status: 422
