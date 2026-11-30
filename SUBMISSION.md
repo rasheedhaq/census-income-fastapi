@@ -13,7 +13,7 @@ The ZIP built by `scripts/make_repo_zip.sh` from a fresh clone (includes
 | `README.md`, `ENVIRONMENT.md`, `SUBMISSION.md`, `REQUIREMENTS_MATRIX.md` | Setup, CI/CD, live API usage, rubric mapping |
 | `requirements.txt`, `setup.py`, `pyproject.toml`, `.python-version` | Dependencies, packaging, Python 3.13 pin |
 | `.github/workflows/ci.yml` | GitHub Actions CI: pytest + flake8 on push/PR to `main` |
-| `render.yaml` | Render Blueprint: auto-deploy `main` after CI checks pass |
+| `render.yaml` | Render Blueprint of the web service (`branch: main`, `autoDeployTrigger: checksPass`) |
 | `main.py`, `starter/**/*.py` | FastAPI app, training, preprocessing, model code |
 | `tests/**/*.py` | Model and API tests (13) |
 | `request.py` | Local HTTP GET/POST script (`requests`) |
@@ -28,7 +28,8 @@ The ZIP built by `scripts/make_repo_zip.sh` from a fresh clone (includes
 
 1. `python scripts/check.py` exits 0 locally.
 2. The latest **CI** run on `main` in GitHub Actions is green.
-3. Render shows Auto-Deploy "After CI Checks Pass" and a live deploy.
+3. Render's Deploys page shows the latest `main` merge deployed by
+   Auto-Deploy and Live.
 4. `python live_post.py --url https://census-income-fastapi-03fz.onrender.com`
    prints `Status code: 200`.
 5. All screenshots listed in `screenshots/README.md` are committed.
